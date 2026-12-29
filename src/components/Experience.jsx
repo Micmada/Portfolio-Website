@@ -5,20 +5,20 @@ const ITEMS = [
     when: 'Mar 2026 - now',
     org: 'page-flow',
     role: 'co-founder and lead developer',
-    key: 'experience.pageflow_description',
+    key: 'pageflowDescription',
     link: { href: 'https://page-flow.co.uk', label: 'Visit page-flow' },
   },
   {
     when: 'Jun 2023 - Mar 2025',
     org: 'ARM',
     role: 'software engineering intern',
-    key: 'experience.description',
+    key: 'armDescription',
   },
   {
     when: '2022 - 2025',
     org: 'University of Winchester',
     role: 'BSc Software Engineering, 2:1',
-    key: 'experience.education_description',
+    key: 'educationDescription',
   },
 ];
 
@@ -35,7 +35,7 @@ export default function Experience() {
                 <h3 className="exp__title">
                   {item.org}, <span className="exp__role">{item.role}</span>
                 </h3>
-                <p className="exp__text" data-content={item.key}>{c(item.key)}</p>
+                <p className="exp__text">{c(item.key)}</p>
                 {item.link && (
                   <a className="exp__link" href={item.link.href} target="_blank" rel="noopener noreferrer">
                     {item.link.label}
@@ -44,7 +44,7 @@ export default function Experience() {
               </li>
             ))}
           </ol>
-          <p id="skills" className="exp__skills" data-content="skills.summary">{c('skills.summary')}</p>
+          <p id="skills" className="exp__skills">{c('skillsSummary')}</p>
         </div>
       </div>
     </section>

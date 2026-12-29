@@ -1,0 +1,122 @@
+{
+  "page": "home",
+  "title": "Home",
+  "schema": {
+    "version": 1,
+    "fields": [
+      {
+        "id": "brandName",
+        "label": "Name in the navigation bar",
+        "type": "text",
+        "group": "Navigation",
+        "max": 40
+      },
+      {
+        "id": "heroName",
+        "label": "First name (heading line 1)",
+        "type": "text",
+        "group": "Top of page",
+        "max": 14
+      },
+      {
+        "id": "heroSurname",
+        "label": "Surname (heading line 2)",
+        "type": "text",
+        "group": "Top of page",
+        "max": 14
+      },
+      {
+        "id": "heroIntro",
+        "label": "Intro",
+        "type": "textarea",
+        "group": "Top of page",
+        "max": 180
+      },
+      {
+        "id": "heroCaption",
+        "label": "Screenshot caption",
+        "type": "text",
+        "group": "Top of page",
+        "max": 90
+      },
+      {
+        "id": "pantheonDescription",
+        "label": "Description",
+        "type": "textarea",
+        "group": "Pantheon",
+        "max": 240
+      },
+      {
+        "id": "pantheonStatus",
+        "label": "Status note",
+        "type": "text",
+        "group": "Pantheon",
+        "max": 90
+      },
+      {
+        "id": "pageflowDescription",
+        "label": "page-flow",
+        "type": "textarea",
+        "group": "Experience",
+        "max": 240
+      },
+      {
+        "id": "armDescription",
+        "label": "ARM",
+        "type": "textarea",
+        "group": "Experience",
+        "max": 240
+      },
+      {
+        "id": "educationDescription",
+        "label": "University",
+        "type": "textarea",
+        "group": "Experience",
+        "max": 160
+      },
+      {
+        "id": "skillsSummary",
+        "label": "Skills",
+        "type": "textarea",
+        "group": "Experience",
+        "max": 260
+      },
+      {
+        "id": "contactEmail",
+        "label": "Email address",
+        "type": "email",
+        "group": "Contact"
+      },
+      {
+        "id": "locationNote",
+        "label": "Location note",
+        "type": "text",
+        "group": "Footer",
+        "max": 80
+      },
+      {
+        "id": "footerName",
+        "label": "Copyright name",
+        "type": "text",
+        "group": "Footer",
+        "max": 40
+      }
+    ]
+  },
+  "values": {
+    "brandName": "Michael Eddleston",
+    "heroName": "Michael",
+    "heroSurname": "Eddleston",
+    "heroIntro": "I lead development at page-flow, a web studio I co-founded. Before that, 14 months of Python automation at ARM.",
+    "heroCaption": "page-flow.co.uk, designed and built by our studio.",
+    "pantheonDescription": "One sign-in where a client edits their site, works through enquiries and tracks their build. Every feature is a module on a versioned HTTP contract.",
+    "pantheonStatus": "Built and tested locally. Deployment is next.",
+    "pageflowDescription": "A three-person studio in Milton Keynes building sites that clients own outright: domain, repository and content. I lead development, including Pantheon.",
+    "armDescription": "Replaced a legacy documentation pipeline with Python automation. Specifications of 20,000+ pages now build in under 24 hours instead of a week.",
+    "educationDescription": "Final project: the F1 Strategy Predictor.",
+    "skillsSummary": "Python, TypeScript, JavaScript, Go and SQL. React, React Native, Node.js, Flask and Django. AWS (Lambda, DynamoDB, Cognito, CDK), PostgreSQL and Docker.",
+    "contactEmail": "michael.eddleston@icloud.com",
+    "locationNote": "Based in Milton Keynes, open to relocation.",
+    "footerName": "Michael Eddleston"
+  }
+}

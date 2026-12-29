@@ -28,7 +28,7 @@ A personal portfolio built with **React**, **Vite** and **Tailwind CSS**. Dark-f
 - **Light and dark themes**: dark by default; a choice made with the toggle is remembered.
 - **Accessibility**: skip link, visible focus, semantic headings and lists, WCAG AA text contrast in both themes, reduced-motion support.
 - **SEO and social previews**: static meta tags, Open Graph/Twitter cards and JSON-LD in `index.html`.
-- **Editable content**: site copy lives in `content/pantheon.content.json` and is editable through the Pantheon CMS.
+- **Editable content**: site copy lives in `src/content/home.json` and is editable through the Pantheon CMS.
 
 ---
 
@@ -53,10 +53,10 @@ A personal portfolio built with **React**, **Vite** and **Tailwind CSS**. Dark-f
 - `src/components/Experience.jsx` - Experience and skills
 - `src/components/Contact.jsx` - Contact section
 - `src/components/Footer.jsx` - Footer
-- `src/content.js` - Helpers for reading `content/pantheon.content.json`
+- `src/content.js` - Helpers for reading `src/content/home.json`
 - `src/global.css` - Design tokens (both themes) and all component styles
 - `public/images/` - Screenshots used on the page
-- `pantheon/` - Pantheon CMS field definitions (each field targets a `[data-content="key"]` element)
+- `src/content/home.json` - Page copy and the field definitions the Pantheon CMS builds its form from
 
 ---
 

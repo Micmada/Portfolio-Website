@@ -15,7 +15,7 @@ export default function Pantheon() {
         <div className="case__grid">
           <div className="case__copy">
             <h2 className="display case__title">Pantheon</h2>
-            <p className="case__body" data-content="pantheon.description">{c('pantheon.description')}</p>
+            <p className="case__body">{c('pantheonDescription')}</p>
             <dl className="stats">
               {STATS.map(({ value, label }) => (
                 <div key={label}>
@@ -24,7 +24,7 @@ export default function Pantheon() {
                 </div>
               ))}
             </dl>
-            <p className="case__note" data-content="pantheon.status">{c('pantheon.status')}</p>
+            <p className="case__note">{c('pantheonStatus')}</p>
           </div>
 
           <img

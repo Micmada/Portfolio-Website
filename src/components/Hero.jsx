@@ -6,10 +6,10 @@ export default function Hero() {
       <div className="hero__grid">
         <div className="hero__copy">
           <h1 className="display hero__name">
-            <span data-content="hero.name">{c('hero.name')}</span>
-            <span data-content="hero.name_line2">{c('hero.name_line2')}</span>
+            <span>{c('heroName')}</span>
+            <span>{c('heroSurname')}</span>
           </h1>
-          <p className="hero__lede" data-content="hero.description">{c('hero.description')}</p>
+          <p className="hero__lede">{c('heroIntro')}</p>
           <div className="hero__ctas">
             <a href="#work" className="btn btn--primary">See Pantheon</a>
             <a href={CV_HREF} download className="btn btn--outline">Download CV</a>
@@ -26,7 +26,7 @@ export default function Hero() {
             alt="The page-flow homepage, headed: We build websites your business actually owns."
             fetchPriority="high"
           />
-          <figcaption data-content="hero.image_caption">{c('hero.image_caption')}</figcaption>
+          <figcaption>{c('heroCaption')}</figcaption>
         </figure>
       </div>
     </section>

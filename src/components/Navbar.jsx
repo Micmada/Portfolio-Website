@@ -30,8 +30,8 @@ export default function Navbar() {
   return (
     <nav className="nav" aria-label="Main">
       <div className="container nav__inner">
-        <a href="#top" className="nav__logo" data-content="navbar.brand_name">
-          {c('navbar.brand_name')}
+        <a href="#top" className="nav__logo">
+          {c('brandName')}
         </a>
 
         <div className="nav__right">
