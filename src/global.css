@@ -489,31 +489,6 @@ img { display: block; max-width: 100%; }
 }
 
 
-.tile--skeleton {
-  background: var(--surface);
-}
-
-.skeleton-bar {
-  height: 14px;
-  background: var(--rule);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .tile--skeleton .skeleton-bar { animation: pulse 1.4s ease-in-out infinite; }
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.45; }
-}
-
-.tiles__status {
-  margin-top: 24px;
-  font-size: 16px;
-  color: var(--mid);
-}
-
-
 /* --------------------------------------------------
    Project dialog (native <dialog>, opened with showModal)
    -------------------------------------------------- */

@@ -1,0 +1,290 @@
+{
+  "schema": {
+    "version": 1,
+    "fields": [
+      {
+        "id": "title",
+        "label": "Title",
+        "type": "text",
+        "required": true,
+        "max": 60
+      },
+      {
+        "id": "summary",
+        "label": "Summary",
+        "type": "textarea",
+        "required": true,
+        "max": 200
+      },
+      {
+        "id": "stack",
+        "label": "Stack line",
+        "type": "text",
+        "max": 80,
+        "help": "Shown on the tile. Left empty, the technologies are used."
+      },
+      {
+        "id": "details",
+        "label": "Write-up",
+        "type": "richtext",
+        "help": "Blank line between paragraphs."
+      },
+      {
+        "id": "languages",
+        "label": "Languages",
+        "type": "tags",
+        "max": 8
+      },
+      {
+        "id": "technologies",
+        "label": "Technologies",
+        "type": "tags",
+        "max": 12
+      },
+      {
+        "id": "repo_url",
+        "label": "Code link",
+        "type": "url"
+      },
+      {
+        "id": "live_url",
+        "label": "Live site",
+        "type": "url"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "ef4c8981-ea85-4b84-b33b-35f3a9059cfe",
+      "slug": "f1-strategy-predictor",
+      "status": "published",
+      "createdAt": "2026-01-15T13:01:46.715Z",
+      "updatedAt": "2026-01-15T13:01:46.715Z",
+      "title": "F1 Strategy Predictor",
+      "summary": "Final-year project. XGBoost and Monte Carlo simulation on FastF1 telemetry.",
+      "stack": "Python, XGBoost, Streamlit",
+      "details": "An advanced Formula 1 strategy prediction system that uses GPU-accelerated XGBoost models and Monte Carlo simulation to analyze and compare race strategies based on historical data. Features track-specific machine learning models trained on lap-by-lap telemetry from FastF1, legal strategy generation that respects official F1 regulations including tyre usage limits, parc fermé constraints, and minimum pit stop requirements. The system simulates tire degradation curves, predicts lap times based on compound type and tire life, calculates DNF risks from tire failures, and runs hundreds of race simulations per strategy to estimate average race times and variance. Includes an interactive Streamlit dashboard for track selection, used tire inventory input, strategy comparison visualization, and real-time analysis of optimal pit stop windows and compound choices.",
+      "languages": [
+        "python"
+      ],
+      "technologies": [
+        "ai",
+        "xgboost",
+        "streamlit"
+      ],
+      "repo_url": "https://github.com/Micmada/F1-Strategy-Predictor"
+    },
+    {
+      "id": "0ffe9c7b-fa52-4ada-a0ee-58e65d950152",
+      "slug": "fittrack-uk",
+      "status": "published",
+      "createdAt": "2026-01-15T13:00:16.815Z",
+      "updatedAt": "2026-01-15T13:00:16.815Z",
+      "title": "FitTrack UK",
+      "summary": "Nutrition and workout tracking with barcode scanning and UK RDA targets.",
+      "stack": "React Native, TypeScript",
+      "details": "A comprehensive fitness tracking application built with React Native and Node.js that combines MyFitnessPal-style nutrition tracking with Hevy-style workout logging. Features real-time barcode scanning for UK food products using the device camera and OpenFoodFacts API integration for nutritional data on 1000+ products. Includes flexible serving size options (100g, suggested serving, custom amounts), macro tracking with circular progress indicators for calories, protein, carbs, and fats, and micronutrient tracking with UK RDA requirements displayed through expandable progress bars. Workout features include a pre-seeded exercise library with 43+ exercises categorized by muscle group (chest, back, shoulders, arms, legs, core), set/rep logging with weight (kg) and RPE tracking, \"last time\" performance history showing previous workout data for progressive overload, live workout timer, and detailed workout summaries with volume calculations. Built with TypeScript throughout for type safety, Prisma ORM for database management, Zustand for state management, JWT authentication for secure user sessions, and PostgreSQL hosted on Railway. Features pull-to-refresh synchronization, real-time updates, comprehensive error handling, and responsive mobile-first design patterns.",
+      "languages": [
+        "typescript"
+      ],
+      "technologies": [
+        "nodejs",
+        "postgresql"
+      ],
+      "repo_url": "https://github.com/Micmada/fittrack-uk"
+    },
+    {
+      "id": "e32e0d26-5fc4-4b63-9824-1e2eba40d27d",
+      "slug": "candle-ecommerce-store",
+      "status": "published",
+      "createdAt": "2026-01-11T12:04:43.906Z",
+      "updatedAt": "2026-01-15T13:12:06.109Z",
+      "title": "Candle Store",
+      "summary": "Storefront and admin system for a boutique candle maker.",
+      "stack": "React, Express, PostgreSQL",
+      "details": "A complete e-commerce solution built with React and Node.js featuring a customer-facing storefront with browseable product catalog, persistent shopping cart, discount code system, and Stripe payment integration in GBP. Comprehensive admin dashboard enables full CRUD operations for products, order management with status tracking, discount code creation, and sales analytics. Backend built with Express and PostgreSQL for robust data management, implementing JWT authentication and bcrypt password hashing for security. Frontend uses Context API for state management, React Router for navigation, and Tailwind CSS for responsive design across all devices. Features real-time order processing, inventory tracking, and automated payment workflows. Deployed with CI/CD pipeline via GitHub for automatic deployments, frontend hosted on AWS Amplify, backend on AWS App Runner, and PostgreSQL database on Railway for scalable cloud infrastructure.",
+      "languages": [
+        "javascript",
+        "html",
+        "css"
+      ],
+      "technologies": [
+        "react",
+        "nodejs",
+        "express",
+        "postgresql"
+      ],
+      "repo_url": "https://github.com/Micmada/candle-ecommerce-store",
+      "live_url": "https://main.d3ot71att658vo.amplifyapp.com"
+    },
+    {
+      "id": "b351be01-2bfd-47d1-b60d-a6d69cd5acf8",
+      "slug": "go-url-shortener",
+      "status": "published",
+      "createdAt": "2026-01-05T20:53:50.800Z",
+      "updatedAt": "2026-01-06T17:24:11.303Z",
+      "title": "Go URL Shortener",
+      "summary": "URL shortener in Go with JWT authentication.",
+      "stack": "Go, Gin, GORM",
+      "details": "A fast, lightweight URL shortening service built in Go using the Gin web framework and GORM ORM for database operations. Features secure user authentication with JWT tokens, bcrypt password hashing, and RESTful API endpoints for URL shortening and redirection. Users can register accounts, log in to receive authentication tokens, and manage shortened URLs through a clean API interface. The application uses SQLite for efficient local storage, supports automatic database migrations via GORM, and handles URL validation and unique short code generation. Built with Go's concurrency model for high performance, minimal resource usage, and fast request handling. The modular architecture separates routing, authentication middleware, and database models, making it easy to extend with additional features or switch to PostgreSQL or MySQL for production deployments.",
+      "languages": [
+        "go"
+      ],
+      "technologies": [
+        "go",
+        "gin",
+        "gorm",
+        "jwt"
+      ],
+      "repo_url": "https://github.com/Micmada/go-url-shortener"
+    },
+    {
+      "id": "c8f0341a-24e0-4620-b35c-44bfb75a1132",
+      "slug": "portfolio-ingestion-service",
+      "status": "published",
+      "createdAt": "2026-01-06T17:09:00.254Z",
+      "updatedAt": "2026-01-06T17:09:00.254Z",
+      "title": "Portfolio Ingestion Service",
+      "summary": "Lambda that pulls my GitHub repositories into DynamoDB.",
+      "stack": "AWS Lambda, DynamoDB",
+      "details": "A serverless AWS Lambda function that automatically syncs GitHub repository data to DynamoDB via webhooks. Features secure signature verification, YAML front matter parsing for custom project metadata, efficient GSI-based updates to prevent duplicates, and technology tag normalization. Fetches repository metadata, README content, programming languages, and GitHub topics, then stores structured project data including title, description, technologies, and hosted URLs. Integrates with GitHub API for real-time updates on every push to main/master branches.",
+      "languages": [
+        "python"
+      ],
+      "technologies": [
+        "aws",
+        "lambda",
+        "github-api",
+        "serverless"
+      ],
+      "repo_url": "https://github.com/Micmada/portfolio-ingestion-service"
+    },
+    {
+      "id": "08cdab0b-83aa-4299-a372-0568d767b0a8",
+      "slug": "react-data-dashboard",
+      "status": "published",
+      "createdAt": "2026-01-06T15:35:31.480Z",
+      "updatedAt": "2026-01-06T17:21:10.944Z",
+      "title": "React Data Dashboard",
+      "summary": "Upload a CSV, then arrange charts on a drag-and-drop grid.",
+      "stack": "React, Recharts",
+      "details": "A fully interactive dashboard application built with React, React Grid Layout, and Tailwind CSS that enables users to create personalized data views through draggable, resizable widgets. Features include dynamic data tables with selectable columns via dropdown menus, chart visualizations powered by Recharts, and a responsive grid system that adapts to all screen sizes. Users can add or remove widgets on the fly, rearrange components with intuitive drag-and-drop functionality, and customize their dashboard layout. Built with React Router for navigation, Lucide React for modern iconography, and a clean Tailwind CSS design system. The modular architecture supports easy widget creation and integration of new data sources, making it ideal for business intelligence, analytics dashboards, or data monitoring applications.",
+      "languages": [
+        "javascript",
+        "html",
+        "css"
+      ],
+      "technologies": [
+        "react",
+        "tailwind",
+        "react-grid-layout",
+        "recharts"
+      ],
+      "repo_url": "https://github.com/Micmada/react-data-dashboard"
+    },
+    {
+      "id": "5cc3d503-6293-4d65-ae3d-5e18815383c7",
+      "slug": "twitter-data-miner",
+      "status": "published",
+      "createdAt": "2026-01-05T20:59:49.543Z",
+      "updatedAt": "2026-01-06T17:22:06.963Z",
+      "title": "Twitter Data Miner",
+      "summary": "Real-time Twitter sentiment analysis dashboard for ChatGPT discussions using NLP",
+      "details": "A sentiment analysis tool that scrapes and analyzes recent tweets about ChatGPT using the Twitter API and TextBlob natural language processing. Features an interactive Streamlit dashboard with sentiment filtering, visual analytics, and real-time data collection. The application fetches tweets while filtering out OpenAI developer accounts, performs polarity and subjectivity analysis on each tweet, and stores results in JSON format for analysis. Users can scrape new tweets, run sentiment analysis, and visualize results through an intuitive web interface with sentiment type filters (positive, negative, neutral). Built with a modular architecture separating data collection, analysis, and visualization components, making it adaptable for other Twitter sentiment analysis projects or brand monitoring applications.",
+      "languages": [
+        "python"
+      ],
+      "technologies": [
+        "ai",
+        "streamlit",
+        "textblob"
+      ],
+      "repo_url": "https://github.com/Micmada/twitter-data-miner"
+    },
+    {
+      "id": "9dc1e896-5227-49c7-9215-220ec664268e",
+      "slug": "mern-task-manager",
+      "status": "published",
+      "createdAt": "2026-01-06T15:37:19.253Z",
+      "updatedAt": "2026-01-06T17:14:48.171Z",
+      "title": "MERN Task Manager",
+      "summary": "Full-stack MERN task manager with priority levels, due dates, and real-time updates",
+      "details": "A complete task management application built with the MERN stack featuring full CRUD operations, task completion tracking, and color-coded priority system. Users can create tasks with due dates and priority levels (Low, Medium, High), mark tasks as complete or incomplete, and receive UI notifications for actions. The application uses MongoDB for data persistence, Express.js for REST API endpoints, React for a responsive frontend interface, and Node.js for server-side logic. Features include confirmation prompts for deletions, axios for API communication, and a clean, intuitive user interface with visual priority indicators.",
+      "languages": [
+        "javascript",
+        "css",
+        "html"
+      ],
+      "technologies": [
+        "react",
+        "nodejs",
+        "express",
+        "mongodb"
+      ],
+      "repo_url": "https://github.com/Micmada/mern-task-manager"
+    },
+    {
+      "id": "e17599e5-8bb8-4933-80fe-ce080af81066",
+      "slug": "django-markdown-blog",
+      "status": "published",
+      "createdAt": "2026-01-06T15:36:48.693Z",
+      "updatedAt": "2026-01-06T17:23:29.863Z",
+      "title": "Django Markdown Blog",
+      "summary": "Full-featured Django blogging platform with Markdown support and user authentication",
+      "details": "A complete content management system built with Django featuring rich Markdown editing via django-markdownx, full user authentication system with signup and login, and comprehensive CRUD operations for blog posts. Users can create formatted posts with bold text, italics, headings, and code blocks, manage their content through an intuitive interface, and engage with an integrated comment system. The platform includes Django's built-in admin panel for content moderation, custom CSS styling for a clean modern UI, and responsive design that works across all devices. Features post listing with author attribution, detailed post views, secure user management, and comment threading. Built with Django forms for data validation, SQLite database for development, and supports easy deployment to Railway, Render, or other cloud platforms. Optional GitHub Actions integration for CI/CD workflows.",
+      "languages": [
+        "python",
+        "html",
+        "css"
+      ],
+      "technologies": [
+        "django",
+        "markdown",
+        "sqlite"
+      ],
+      "repo_url": "https://github.com/Micmada/django_markdown_blog"
+    },
+    {
+      "id": "881520c7-349c-4d47-a53c-9388d70b5b85",
+      "slug": "microblog",
+      "status": "published",
+      "createdAt": "2026-07-06T14:20:41.265Z",
+      "updatedAt": "2026-07-06T14:20:41.265Z",
+      "title": "Microblog",
+      "summary": "Flask microblogging platform with voting system, dark mode, and real-time interactions",
+      "details": "A feature-rich microblogging web application built with Flask featuring user authentication via Flask-Login, an interactive voting system with upvotes and downvotes, and customizable post sorting by recency or popularity. Users can create posts with titles and content, vote on submissions with visual feedback for their choices, and switch between light and dark mode themes with localStorage-based preference persistence. The platform includes secure user registration and login, SQLite database for development, net vote calculations displayed in real-time, and guest user prompts for login when attempting to vote. Features a clean, responsive UI with vote button highlighting, dropdown sorting options, and seamless theme toggling. Built with Flask's modular architecture, SQLAlchemy ORM for database operations, and supports easy migration to PostgreSQL for production deployment on Heroku, Render, or Railway.",
+      "languages": [
+        "html",
+        "python",
+        "css"
+      ],
+      "technologies": [
+        "flask",
+        "sqlite"
+      ],
+      "repo_url": "https://github.com/Micmada/microblog"
+    },
+    {
+      "id": "2d13675e-9728-44ef-a2c2-950e2d83eb7a",
+      "slug": "url-shortener",
+      "status": "published",
+      "createdAt": "2026-01-05T20:55:59.664Z",
+      "updatedAt": "2026-01-06T17:22:52.463Z",
+      "title": "Flask URL Shortener",
+      "summary": "Flask-based URL shortener with RESTful API and SQLite storage",
+      "details": "A lightweight URL shortening service built with Flask that generates short keys for long URLs and handles redirection. Features a RESTful API with POST endpoint for URL shortening and GET endpoint for retrieval and redirection. Uses SQLite for persistent storage of URL mappings and includes CORS support for cross-origin requests. The application provides both programmatic API access and an optional HTML/CSS/JavaScript frontend interface for user-friendly URL shortening. Generates unique short keys, validates URLs, and handles 404 errors for invalid keys. Built with a clean, modular architecture that separates backend API logic from frontend presentation, making it easy to integrate into other applications or use as a standalone service.",
+      "languages": [
+        "javascript",
+        "python",
+        "css"
+      ],
+      "technologies": [
+        "flask",
+        "sqlite",
+        "rest",
+        "api"
+      ],
+      "repo_url": "https://github.com/Micmada/Url_Shortener"
+    }
+  ]
+}
