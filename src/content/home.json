@@ -104,9 +104,9 @@
     ]
   },
   "values": {
-    "brandName": "Ali Abbas",
-    "heroName": "Ali",
-    "heroSurname": "abbass",
+    "brandName": "Michael Eddleston",
+    "heroName": "Michael",
+    "heroSurname": "Eddleston",
     "heroIntro": "I lead development at page-flow, a web studio I co-founded. Before that, 14 months of Python automation at ARM.",
     "heroCaption": "page-flow.co.uk, designed and built by our studio.",
     "pantheonDescription": "One sign-in where a client edits their site, works through enquiries and tracks their build. Every feature is a module on a versioned HTTP contract.",
