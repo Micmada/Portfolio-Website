@@ -73,14 +73,16 @@ export default function ProjectDialog({ project, onClose }) {
                 Live site
               </a>
             )}
-            <a
-              className={`btn ${project.hostedUrl ? 'btn--outline' : 'btn--primary'}`}
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View code
-            </a>
+            {project.repoUrl && (
+              <a
+                className={`btn ${project.hostedUrl ? 'btn--outline' : 'btn--primary'}`}
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View code
+              </a>
+            )}
           </div>
         </div>
       )}

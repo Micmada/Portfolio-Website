@@ -8,16 +8,18 @@ const LINKS = [
 ];
 
 export default function Contact() {
-  const email = c('contact.email');
+  const email = c('contactEmail');
   const [user, domain] = email.split('@');
 
   return (
     <section id="contact" className="section" aria-labelledby="contact-heading">
       <div className="container contact__inner">
         <h2 id="contact-heading" className="sr-only">Contact</h2>
-        <a href={`mailto:${email}`} className="display contact__email" data-content="contact.email">
-          {user}<span className="contact__at">@</span>{domain}
-        </a>
+        {email && (
+          <a href={`mailto:${email}`} className="display contact__email">
+            {user}<span className="contact__at">@</span>{domain}
+          </a>
+        )}
         <ul className="contact__links">
           {LINKS.map(({ label, href, download }) => (
             <li key={label}>
