@@ -1,0 +1,60 @@
+<!-- Instant preview for the Pantheon editor. Mirrors src/components/*.jsx: change both together. -->
+<style>
+  @font-face { font-family: 'Archivo Variable'; font-weight: 100 900; font-stretch: 62% 125%;
+    src: url(https://cdn.jsdelivr.net/fontsource/fonts/archivo:vf@latest/latin-wdth-normal.woff2) format('woff2'); }
+  h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+</style>
+<nav class="nav" style="position: static">
+  <div class="container nav__inner">
+    <a class="nav__logo">{{brandName}}</a>
+    <div class="nav__right"><ul class="nav__links"><li><a class="nav__link">Work</a></li><li><a class="nav__link">Experience</a></li><li><a class="nav__link">Contact</a></li></ul></div>
+  </div>
+</nav>
+<section class="container hero">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <h1 class="display hero__name"><span>{{heroName}}</span><span>{{heroSurname}}</span></h1>
+      <p class="hero__lede">{{heroIntro}}</p>
+      <div class="hero__ctas"><a class="btn btn--primary">See Pantheon</a><a class="btn btn--outline">Download CV</a></div>
+    </div>
+    <figure class="figure">
+      <img src="https://www.michaeleddleston.com/images/pageflow-home-1600.jpg" width="1600" height="1000" alt="">
+      <figcaption>{{heroCaption}}</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section">
+  <div class="container section__inner">
+    <div class="case__grid">
+      <div class="case__copy">
+        <h2 class="display case__title">Pantheon</h2>
+        <p class="case__body">{{pantheonDescription}}</p>
+        <dl class="stats"><div><dt>253</dt><dd>automated tests</dd></div><div><dt>21</dt><dd>end-to-end checks</dd></div><div><dt>4</dt><dd>modules</dd></div><div><dt>9</dt><dd>security rules in code</dd></div></dl>
+        <p class="case__note">{{pantheonStatus}}</p>
+      </div>
+      <img src="https://www.michaeleddleston.com/images/pantheon-board-1600.jpg" width="1600" height="1266" alt="" style="width: 100%; height: auto; border: 1px solid var(--rule)">
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container section__inner exp__grid">
+    <h2 class="h2">Experience</h2>
+    <div>
+      <ol class="exp__list">
+        <li class="exp__item"><span class="exp__when">Mar 2026 - now</span><h3 class="exp__title">page-flow, <span class="exp__role">co-founder and lead developer</span></h3><p class="exp__text">{{pageflowDescription}}</p><a class="exp__link">Visit page-flow</a></li>
+        <li class="exp__item"><span class="exp__when">Jun 2023 - Mar 2025</span><h3 class="exp__title">ARM, <span class="exp__role">software engineering intern</span></h3><p class="exp__text">{{armDescription}}</p></li>
+        <li class="exp__item"><span class="exp__when">2022 - 2025</span><h3 class="exp__title">University of Winchester, <span class="exp__role">BSc Software Engineering, 2:1</span></h3><p class="exp__text">{{educationDescription}}</p></li>
+      </ol>
+      <p class="exp__skills">{{skillsSummary}}</p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container contact__inner">
+    <a class="display contact__email">{{contactEmail}}</a>
+    <ul class="contact__links"><li><a>GitHub</a></li><li><a>LinkedIn</a></li><li><a>page-flow</a></li><li><a>Download CV</a></li></ul>
+  </div>
+</section>
+<footer class="container">
+  <div class="footer" style="margin-top: 0; margin-bottom: 40px"><span>{{locationNote}}</span><span>© {{footerName}}</span></div>
+</footer>
