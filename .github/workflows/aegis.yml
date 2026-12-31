@@ -1,0 +1,203 @@
+# Aegis's checks on the pull requests it opens (branches starting aegis/), STANDARD profile.
+# A copy of aegis/ci/aegis-checks.yml: the shared workflow repo does not exist yet.
+# The job names are what Aegis matches on, so keep them.
+name: Aegis
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # §7.1 check 1 — the lockfile has to stand on its own. `npm ci` fails when the
+  # lockfile and manifest disagree, which is the failure mode a bad automated
+  # bump produces most often.
+  lockfile-integrity:
+    if: startsWith(github.head_ref, 'aegis/')
+    name: aegis/lockfile-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+
+  # §7.1 check 2 — re-run detection against the post-fix lockfile. The target
+  # advisory must be gone AND no new advisory introduced: "a fix that trades one
+  # CVE for another is not a fix."
+  audit-delta:
+    if: startsWith(github.head_ref, 'aegis/')
+    name: aegis/audit-delta
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Both reports come from the lockfile alone, so neither needs node_modules. The base
+      # branch's lockfile has to sit in a folder as `package-lock.json` with its manifest,
+      # or npm has nothing to audit and every advisory still in the tree would look new.
+      - name: Advisories before this PR
+        run: |
+          mkdir -p /tmp/base
+          git show origin/${{ github.base_ref }}:package-lock.json > /tmp/base/package-lock.json
+          git show origin/${{ github.base_ref }}:package.json > /tmp/base/package.json
+          (cd /tmp/base && npm audit --json --package-lock-only > /tmp/before.json) || true
+      - name: Advisories after this PR
+        run: npm audit --json --package-lock-only > /tmp/after.json || true
+      - name: No new advisories introduced
+        run: |
+          node -e '
+            const read = (p) => {
+              let report;
+              try { report = JSON.parse(require("fs").readFileSync(p, "utf8")); } catch { report = null; }
+              // No report is not a clean report: failing here says so, instead of blaming the PR.
+              if (!report || report.error || !report.vulnerabilities) throw new Error("Could not read the advisory report " + p + ": " + JSON.stringify(report && report.error));
+              return report;
+            };
+            const ids = (report) => new Set(
+              Object.values(report.vulnerabilities)
+                .flatMap((v) => (v.via ?? []).filter((x) => typeof x === "object").map((x) => String(x.url ?? x.source ?? x.title)))
+            );
+            const before = ids(read("/tmp/before.json"));
+            const after = ids(read("/tmp/after.json"));
+            const introduced = [...after].filter((id) => !before.has(id));
+            if (introduced.length > 0) {
+              console.error("This fix introduces advisories that were not present before:");
+              for (const id of introduced) console.error("  " + id);
+              process.exit(1);
+            }
+            console.log("No new advisories. " + (before.size - after.size) + " resolved.");
+          '
+
+  typecheck:
+    if: startsWith(github.head_ref, 'aegis/')
+    name: aegis/typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      # A JavaScript project has no types to check; calling that a failure would block every fix
+      # on it for ever. A TypeScript project (one with a tsconfig.json) is checked in full.
+      - name: Type-check, where the project is TypeScript
+        run: |
+          if [ -f tsconfig.json ]; then
+            npx tsc --noEmit
+          else
+            echo "No tsconfig.json: this is a JavaScript project, so there is nothing to type-check."
+          fi
+
+  # §7.1 check 4 — zero errors; warnings are permitted.
+  lint:
+    if: startsWith(github.head_ref, 'aegis/')
+    name: aegis/lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm run lint --if-present -- --max-warnings=9999
+
+  build:
+    if: startsWith(github.head_ref, 'aegis/')
+    name: aegis/build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aegis-build
+          path: |
+            dist
+            build
+            .next
+          if-no-files-found: ignore
+
+  # §7.1 check 6 — gated. "Dependency bumps are a common source of silent bloat."
+  bundle-size:
+    if: startsWith(github.head_ref, 'aegis/')
+    name: aegis/bundle-size
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Write the size script
+        run: |
+          cat > /tmp/gzip-size.js <<'EOF'
+          const fs = require('fs'), path = require('path'), zlib = require('zlib');
+          const dirs = ['dist', 'build', '.next/static', 'out'].filter((d) => fs.existsSync(d));
+          let bytes = 0;
+          const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+            const p = path.join(d, e.name);
+            if (e.isDirectory()) walk(p);
+            else if (/\.(js|mjs|css)$/.test(e.name)) bytes += zlib.gzipSync(fs.readFileSync(p)).length;
+          } };
+          dirs.forEach(walk);
+          console.log(JSON.stringify({ bytes, dirs }));
+          EOF
+      - name: Build the base branch for comparison
+        run: |
+          git checkout origin/${{ github.base_ref }} -- . 2>/dev/null || true
+          if npm ci && npm run build && node /tmp/gzip-size.js > /tmp/base-size.json; then
+            echo "Base built."
+          else
+            echo '{"bytes":null}' > /tmp/base-size.json
+          fi
+          git checkout ${{ github.sha }} -- .
+          git clean -fdq -e node_modules
+      - name: Build this PR and compare
+        run: |
+          npm ci && npm run build
+          node /tmp/gzip-size.js > /tmp/head-size.json
+          node -e '
+            const fs = require("fs");
+            const base = JSON.parse(fs.readFileSync("/tmp/base-size.json", "utf8")).bytes;
+            const head = JSON.parse(fs.readFileSync("/tmp/head-size.json", "utf8")).bytes;
+            // With no base to compare against there is no growth to measure; say so, and let the
+            // build check carry the weight (this PR built, or the step above would have failed).
+            if (base === null) { console.log("The base branch could not be built, so size growth is not compared. This PR is " + head + " bytes gzipped."); process.exit(0); }
+            const growth = head - base;
+            // Whichever is larger (§7.1): a percentage alone is punitive on a
+            // tiny bundle, a flat KB allowance alone is meaningless on a big one.
+            const budget = Math.max(base * 5 / 100, 20 * 1024);
+            console.log(`gzipped: ${base} -> ${head} (${growth >= 0 ? "+" : ""}${growth} bytes, budget ${Math.round(budget)})`);
+            if (growth > budget) { console.error("Bundle growth exceeds budget (§7.1 check 6)."); process.exit(1); }
+          '
+
+  # §7.1 check 7 — reported, not gated. Surfaces supply-chain surface growth.
+  dependency-count:
+    if: startsWith(github.head_ref, 'aegis/')
+    name: aegis/dependency-count
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Count installed packages either side
+        run: |
+          count() { node -e 'const l=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(Object.keys(l.packages||{}).length-1)' "$1"; }
+          git show origin/${{ github.base_ref }}:package-lock.json > /tmp/base-lock.json
+          echo "packages: $(count /tmp/base-lock.json) -> $(count package-lock.json)"
